@@ -296,15 +296,14 @@ class Client:
   """Client for making synchronous requests.
 
   Use this client to make a request to the Gemini Developer API or Gemini
-  Enterprise Agent Platform (previously Vertex AI API) and then wait for the
-  response.
+  platform (previously Vertex AI API) and then wait for the response.
 
   To initialize the client, provide the required arguments either directly
   or by using environment variables. Gemini API users and Vertex AI users in
   `api_key="your-api-key"` or by defining `GOOGLE_API_KEY="your-api-key"` as an
   environment variable
 
-  Gemini Enterprise Agent Platform API users can provide inputs argument as
+  Gemini platform API users can provide inputs argument as
   `enterprise=True,
   project="your-project-id", location="us-central1"` or by defining
   `GOOGLE_GENAI_USE_ENTERPRISE=true`, `GOOGLE_CLOUD_PROJECT` and
@@ -314,13 +313,13 @@ class Client:
     api_key: The `API key <https://aistudio.google.com/docs/api-key>`_ to use
       for authentication. Applies to the Gemini Developer API only.
     enterprise (bool): Indicates whether the client should use the Gemini
-      Enterprise Agent Platform endpoints (previously Vertex AI API). Defaults
+      platform endpoints (previously Vertex AI API). Defaults
       to False (uses Gemini Developer API endpoints). When `enterprise` and
       `vertexai` are both set, and they have conflicting values, a `ValueError`
       will be raised.
     vertexai (bool): Legacy flag for `enterprise`.
     credentials: The credentials to use for authentication when calling the
-      Gemini Enterprise Agent Platform APIs. Credentials can be obtained from
+      Gemini platform APIs. Credentials can be obtained from
       environment variables and default credentials. For more information, see
       `Set up Application Default Credentials
       <https://cloud.google.com/docs/authentication/provide-credentials-adc>`_.
@@ -349,7 +348,7 @@ class Client:
 
     client = genai.Client(api_key='my-api-key')
 
-  Usage for the Gemini Enterprise Agent Platform API:
+  Usage for the Gemini platform API:
 
   .. code-block:: python
 
@@ -376,7 +375,7 @@ class Client:
 
     Args:
        enterprise (bool): Indicates whether the client should use the Gemini
-         Enterprise Agent Platform endpoints (previously Vertex AI API).
+         platform endpoints (previously Vertex AI API).
          Defaults to False (uses Gemini Developer API endpoints). When
          `enterprise` and `vertexai` are both set, and they have conflicting
          values, a `ValueError` will be raised.
