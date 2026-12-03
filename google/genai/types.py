@@ -1170,6 +1170,17 @@ class PartMediaResolutionLevel(_common.CaseInSensitiveEnum):
   """Media resolution set to ultra high."""
 
 
+class ImageReferenceType(_common.CaseInSensitiveEnum):
+  """How the model uses this image."""
+
+  REFERENCE_TYPE_UNSPECIFIED = 'REFERENCE_TYPE_UNSPECIFIED'
+  """Default value. No masked-editing role is assigned to the image."""
+  BASE_IMAGE = 'BASE_IMAGE'
+  """The image to edit; the mask is applied to it. At most one per turn. If no image is marked, the model selects the image to edit."""
+  MASK = 'MASK'
+  """A mask over the base image. White pixels mark the area to edit. Exactly one per masked edit; must match the base image's size."""
+
+
 class ResourceScope(_common.CaseInSensitiveEnum):
   """Resource scope."""
 
@@ -1206,6 +1217,33 @@ class FeatureSelectionPreference(_common.CaseInSensitiveEnum):
   PRIORITIZE_QUALITY = 'PRIORITIZE_QUALITY'
   BALANCED = 'BALANCED'
   PRIORITIZE_COST = 'PRIORITIZE_COST'
+
+
+class Background(_common.CaseInSensitiveEnum):
+  """Background transparency mode for generated images."""
+
+  BACKGROUND_UNSPECIFIED = 'BACKGROUND_UNSPECIFIED'
+  """Default value. Treated as `AUTO`."""
+  AUTO = 'AUTO'
+  """The model automatically decides whether the background is transparent or opaque based on the prompt. Supported when the output MIME type is `image/png`, `image/jpeg`, or unset (when unset, transparent images are returned as `image/png` and opaque images as `image/jpeg`)."""
+  TRANSPARENT = 'TRANSPARENT'
+  """Generates an image with a transparent background. Supported when the output MIME type is `image/png` or unset (unset returns `image/png`); fails with `INVALID_ARGUMENT` when the output MIME type is `image/jpeg`."""
+  OPAQUE = 'OPAQUE'
+  """Generates an image with an opaque background."""
+
+
+class ImageTask(_common.CaseInSensitiveEnum):
+  """Optional image task.
+
+  If not set, the model decides what to do from the prompt and input images.
+  """
+
+  TASK_UNSPECIFIED = 'TASK_UNSPECIFIED'
+  """The model decides what to do from the prompt and input images."""
+  UPSCALE = 'UPSCALE'
+  """Upscales the input images to `image_size` without changing their content. Returns one image per input image, in input order."""
+  SVG_LAYERING = 'SVG_LAYERING'
+  """Generates an image as separate SVG layers."""
 
 
 class EmbeddingApiType(_common.CaseInSensitiveEnum):
@@ -1783,6 +1821,24 @@ class AudioMetadataDict(TypedDict, total=False):
 
 
 AudioMetadataOrDict = Union[AudioMetadata, AudioMetadataDict]
+
+
+class ImageMetadata(_common.BaseModel):
+  """Metadata describing how the model uses an input image."""
+
+  reference_type: Optional[ImageReferenceType] = Field(
+      default=None, description="""Optional. How the model uses this image."""
+  )
+
+
+class ImageMetadataDict(TypedDict, total=False):
+  """Metadata describing how the model uses an input image."""
+
+  reference_type: Optional[ImageReferenceType]
+  """Optional. How the model uses this image."""
+
+
+ImageMetadataOrDict = Union[ImageMetadata, ImageMetadataDict]
 
 
 class CodeExecutionResult(_common.BaseModel):
@@ -2707,6 +2763,10 @@ class Part(_common.BaseModel):
       description="""Audio metadata. The metadata should only be specified while the
       audio data is presented in inline_data or file_data.""",
   )
+  image_metadata: Optional[ImageMetadata] = Field(
+      default=None,
+      description="""Optional. Metadata describing how the model uses an input image. Only valid on parts that contain an image.""",
+  )
 
   def __init__(
       self,
@@ -2960,6 +3020,9 @@ class PartDict(TypedDict, total=False):
   audio_metadata: Optional[AudioMetadataDict]
   """Audio metadata. The metadata should only be specified while the
       audio data is presented in inline_data or file_data."""
+
+  image_metadata: Optional[ImageMetadataDict]
+  """Optional. Metadata describing how the model uses an input image. Only valid on parts that contain an image."""
 
 
 PartOrDict = Union[Part, PartDict]
@@ -6257,6 +6320,14 @@ class ImageConfig(_common.BaseModel):
       default=None,
       description="""Optional. The image output format for generated images. This field is not supported in Gemini API.""",
   )
+  background: Optional[Background] = Field(
+      default=None,
+      description="""Optional. Background transparency mode for generated images.""",
+  )
+  task: Optional[ImageTask] = Field(
+      default=None,
+      description="""Optional. Optional image task. If not set, the model decides what to do from the prompt and input images.""",
+  )
 
 
 class ImageConfigDict(TypedDict, total=False):
@@ -6288,6 +6359,12 @@ class ImageConfigDict(TypedDict, total=False):
 
   image_output_options: Optional[ImageConfigImageOutputOptionsDict]
   """Optional. The image output format for generated images. This field is not supported in Gemini API."""
+
+  background: Optional[Background]
+  """Optional. Background transparency mode for generated images."""
+
+  task: Optional[ImageTask]
+  """Optional. Optional image task. If not set, the model decides what to do from the prompt and input images."""
 
 
 ImageConfigOrDict = Union[ImageConfig, ImageConfigDict]
