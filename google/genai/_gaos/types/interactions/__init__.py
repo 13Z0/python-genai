@@ -112,10 +112,16 @@ if TYPE_CHECKING:
     )
     from .createinteractionevent import (
         CreateInteractionEvent,
+        CreateInteractionEventCacheControlEnum,
+        CreateInteractionEventCacheControlUnion,
+        CreateInteractionEventCacheControlUnionTypedDict,
         CreateInteractionEventTypedDict,
     )
     from .createmodelinteraction import (
         CreateModelInteraction,
+        CreateModelInteractionCacheControlEnum,
+        CreateModelInteractionCacheControlUnion,
+        CreateModelInteractionCacheControlUnionParam,
         CreateModelInteractionEnvironment,
         CreateModelInteractionEnvironmentParam,
         CreateModelInteractionParam,
@@ -300,6 +306,9 @@ if TYPE_CHECKING:
         Interaction,
         InteractionAgentConfig,
         InteractionAgentConfigTypedDict,
+        InteractionCacheControlEnum,
+        InteractionCacheControlUnion,
+        InteractionCacheControlUnionTypedDict,
         InteractionEnvironment,
         InteractionEnvironmentTypedDict,
         InteractionResponseFormat,
@@ -409,6 +418,11 @@ if TYPE_CHECKING:
     from .ragstoreconfig import RagStoreConfig, RagStoreConfigParam
     from .ranking import Ranking, RankingParam
     from .rankservice import RankService, RankServiceParam
+    from .requestcachecontrol import (
+        RequestCacheControl,
+        RequestCacheControlMode,
+        RequestCacheControlParam,
+    )
     from .responseformat import ResponseFormat, ResponseFormatParam
     from .responsemodality import ResponseModality
     from .retrieval import Retrieval, RetrievalParam, RetrievalRetrievalType
@@ -647,8 +661,14 @@ __all__ = [
     "CreateAgentInteractionResponseFormat",
     "CreateAgentInteractionResponseFormatParam",
     "CreateInteractionEvent",
+    "CreateInteractionEventCacheControlEnum",
+    "CreateInteractionEventCacheControlUnion",
+    "CreateInteractionEventCacheControlUnionTypedDict",
     "CreateInteractionEventTypedDict",
     "CreateModelInteraction",
+    "CreateModelInteractionCacheControlEnum",
+    "CreateModelInteractionCacheControlUnion",
+    "CreateModelInteractionCacheControlUnionParam",
     "CreateModelInteractionEnvironment",
     "CreateModelInteractionEnvironmentParam",
     "CreateModelInteractionParam",
@@ -810,6 +830,9 @@ __all__ = [
     "InteractionAuthTokenCreateParams",
     "InteractionAuthTokenCreateParamsParam",
     "InteractionAuthTokenTypedDict",
+    "InteractionCacheControlEnum",
+    "InteractionCacheControlUnion",
+    "InteractionCacheControlUnionTypedDict",
     "InteractionCancelledEvent",
     "InteractionCancelledEventTypedDict",
     "InteractionCompletedEvent",
@@ -902,6 +925,9 @@ __all__ = [
     "RankServiceParam",
     "Ranking",
     "RankingParam",
+    "RequestCacheControl",
+    "RequestCacheControlMode",
+    "RequestCacheControlParam",
     "Resolution",
     "ResponseFormat",
     "ResponseFormatParam",
@@ -1161,8 +1187,14 @@ _dynamic_imports: dict[str, str] = {
     "CreateAgentInteractionResponseFormat": ".createagentinteraction",
     "CreateAgentInteractionResponseFormatParam": ".createagentinteraction",
     "CreateInteractionEvent": ".createinteractionevent",
+    "CreateInteractionEventCacheControlEnum": ".createinteractionevent",
+    "CreateInteractionEventCacheControlUnion": ".createinteractionevent",
+    "CreateInteractionEventCacheControlUnionTypedDict": ".createinteractionevent",
     "CreateInteractionEventTypedDict": ".createinteractionevent",
     "CreateModelInteraction": ".createmodelinteraction",
+    "CreateModelInteractionCacheControlEnum": ".createmodelinteraction",
+    "CreateModelInteractionCacheControlUnion": ".createmodelinteraction",
+    "CreateModelInteractionCacheControlUnionParam": ".createmodelinteraction",
     "CreateModelInteractionEnvironment": ".createmodelinteraction",
     "CreateModelInteractionEnvironmentParam": ".createmodelinteraction",
     "CreateModelInteractionParam": ".createmodelinteraction",
@@ -1332,6 +1364,9 @@ _dynamic_imports: dict[str, str] = {
     "Interaction": ".interaction",
     "InteractionAgentConfig": ".interaction",
     "InteractionAgentConfigTypedDict": ".interaction",
+    "InteractionCacheControlEnum": ".interaction",
+    "InteractionCacheControlUnion": ".interaction",
+    "InteractionCacheControlUnionTypedDict": ".interaction",
     "InteractionEnvironment": ".interaction",
     "InteractionEnvironmentTypedDict": ".interaction",
     "InteractionResponseFormat": ".interaction",
@@ -1419,6 +1454,9 @@ _dynamic_imports: dict[str, str] = {
     "RankingParam": ".ranking",
     "RankService": ".rankservice",
     "RankServiceParam": ".rankservice",
+    "RequestCacheControl": ".requestcachecontrol",
+    "RequestCacheControlMode": ".requestcachecontrol",
+    "RequestCacheControlParam": ".requestcachecontrol",
     "ResponseFormat": ".responseformat",
     "ResponseFormatParam": ".responseformat",
     "ResponseModality": ".responsemodality",

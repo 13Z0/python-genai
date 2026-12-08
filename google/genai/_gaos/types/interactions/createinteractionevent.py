@@ -25,17 +25,46 @@ from ..basemodel import (
     current_filtered_dump,
     current_serialization_methods_dump,
 )
+from .requestcachecontrol import RequestCacheControl, RequestCacheControlParam
 from .tool import Tool, ToolParam
 import pydantic
 from pydantic import model_serializer
 from pydantic.functional_validators import AfterValidator
-from typing import Any, List, Literal, Optional
-from typing_extensions import Annotated, NotRequired, TypedDict
+from typing import Any, List, Literal, Optional, Union
+from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
+
+
+CreateInteractionEventCacheControlEnum = Literal["off",]
+
+
+CreateInteractionEventCacheControlUnionTypedDict = TypeAliasType(
+    "CreateInteractionEventCacheControlUnionTypedDict",
+    Union[RequestCacheControlParam, CreateInteractionEventCacheControlEnum],
+)
+r"""Input only. Request-level prefix caching controls for this turn. When omitted, the
+project or platform default applies. Not stored or inherited across
+`previous_interaction_id` turns.
+"""
+
+
+CreateInteractionEventCacheControlUnion = TypeAliasType(
+    "CreateInteractionEventCacheControlUnion",
+    Union[RequestCacheControl, CreateInteractionEventCacheControlEnum],
+)
+r"""Input only. Request-level prefix caching controls for this turn. When omitted, the
+project or platform default applies. Not stored or inherited across
+`previous_interaction_id` turns.
+"""
 
 
 class CreateInteractionEventTypedDict(TypedDict):
     r"""Starts a new Interaction."""
 
+    cache_control: NotRequired[CreateInteractionEventCacheControlUnionTypedDict]
+    r"""Input only. Request-level prefix caching controls for this turn. When omitted, the
+    project or platform default applies. Not stored or inherited across
+    `previous_interaction_id` turns.
+    """
     event_type: Literal["interaction.create"]
     model: NotRequired[str]
     r"""The name of the `Model` used for generating the completion."""
@@ -62,6 +91,12 @@ class CreateInteractionEventTypedDict(TypedDict):
 
 class CreateInteractionEvent(BaseModel):
     r"""Starts a new Interaction."""
+
+    cache_control: Optional[CreateInteractionEventCacheControlUnion] = None
+    r"""Input only. Request-level prefix caching controls for this turn. When omitted, the
+    project or platform default applies. Not stored or inherited across
+    `previous_interaction_id` turns.
+    """
 
     event_type: Annotated[
         Annotated[
@@ -106,7 +141,14 @@ class CreateInteractionEvent(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["model", "previous_interaction_id", "store", "system_instruction", "tools"]
+            [
+                "cache_control",
+                "model",
+                "previous_interaction_id",
+                "store",
+                "system_instruction",
+                "tools",
+            ]
         )
         exclude_none = current_exclude_none()
         by_alias = current_by_alias()
